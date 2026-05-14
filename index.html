@@ -26,6 +26,7 @@ color:#fff;
 width:100%;
 max-width:420px;
 position:relative;
+padding:10px;
 }
 
 .ad-box{
@@ -43,16 +44,35 @@ display:none;
 
 .title{
 font-size:16px;
-margin:12px 0;
+margin:14px 0;
 text-align:center;
+}
+
+.notice-link{
+display:block;
+margin-top:10px;
+padding:14px;
+font-size:20px;
+font-weight:bold;
+text-align:center;
+color:#00ffcc;
+border:2px solid #00ffcc;
+border-radius:12px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.notice-link:hover{
+background:#00ffcc;
+color:#000;
 }
 
 .loading-box{
 position:absolute;
-top:0;
-left:0;
-width:100%;
-height:100%;
+top:10px;
+left:10px;
+right:10px;
+height:236px;
 background:#000;
 display:flex;
 flex-direction:column;
@@ -80,6 +100,38 @@ width:0%;
 height:100%;
 background:#00ffcc;
 }
+
+.countdown-box{
+position:absolute;
+top:10px;
+left:10px;
+right:10px;
+height:236px;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,0.5);
+border-radius:12px;
+z-index:30;
+}
+
+.countdown-text{
+background:rgba(0,0,0,0.9);
+padding:14px 18px;
+border-radius:12px;
+font-size:14px;
+text-align:center;
+position:relative;
+}
+
+.close-btn{
+position:absolute;
+top:6px;
+right:10px;
+cursor:pointer;
+font-size:16px;
+color:#fff;
+}
 </style>
 </head>
 
@@ -90,13 +142,13 @@ background:#00ffcc;
 <!-- IKLAN ATAS -->
 <div class="ad-box">
 <script>
-  atOptions = {
-    'key' : '353b956e6211d90a46527d74e98d287c',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
+atOptions = {
+'key' : '353b956e6211d90a46527d74e98d287c',
+'format' : 'iframe',
+'height' : 50,
+'width' : 320,
+'params' : {}
+};
 </script>
 <script src="https://www.highperformanceformat.com/353b956e6211d90a46527d74e98d287c/invoke.js"></script>
 </div>
@@ -117,47 +169,67 @@ background:#00ffcc;
 <!-- IKLAN BAWAH -->
 <div class="ad-box">
 <script>
-  atOptions = {
-    'key' : '353b956e6211d90a46527d74e98d287c',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
+atOptions = {
+'key' : '353b956e6211d90a46527d74e98d287c',
+'format' : 'iframe',
+'height' : 50,
+'width' : 320,
+'params' : {}
+};
 </script>
 <script src="https://www.highperformanceformat.com/353b956e6211d90a46527d74e98d287c/invoke.js"></script>
 </div>
+
+<!-- LINK BACKUP -->
+<a href="#" target="_blank" class="notice-link" id="backupLink">
+If the video fails to load, please visit our main website. 🔥
+</a>
 
 <div class="title">
 Watch till the end 😳🔥
 </div>
 
+
+
 </div>
 
 <script>
+
 // ambil parameter ?v=
 const params = new URLSearchParams(window.location.search);
 const videoId = params.get("v");
 
 const video = document.getElementById("videoPlayer");
 const source = document.getElementById("videoSource");
+const backupLink = document.getElementById("backupLink");
 
 if(videoId){
-source.src = "https://cdn.videy.co/" + videoId + ".mp4";
+
+let finalLink = "https://cdn.videy.co/" + videoId + ".mp4";
+
+source.src = finalLink;
 video.load();
+
+backupLink.href = finalLink;
+
 }else{
+
 document.querySelector(".title").innerText = "Video not found";
+backupLink.href = "https://videy.co";
+
 }
 
-// FAKE LOADING
+// LOADING PALSU
 let progress = 0;
 const progressBar = document.getElementById("progressBar");
 const loadingText = document.getElementById("loadingText");
 
 let loadingInterval = setInterval(() => {
+
 progress += Math.random() * 15;
 
 if(progress >= 100){
+
 progress = 100;
 clearInterval(loadingInterval);
 
@@ -166,12 +238,65 @@ video.style.display = "block";
 video.play();
 
 }else if(progress > 60){
+
 loadingText.innerText = "Preparing content...";
+
 }
 
 progressBar.style.width = progress + "%";
 
-}, 300);
+},300);
+
+
+// IKLAN SEKALI SAJA
+let adShown = false;
+let adClosed = false;
+
+setTimeout(() => {
+
+if(adShown || adClosed) return;
+
+adShown = true;
+
+let countdown = 5;
+const box = document.getElementById("countdownBox");
+const text = document.getElementById("countdownText");
+
+box.style.display = "flex";
+
+text.innerText = "Ad will open in " + countdown + " seconds...";
+
+let interval = setInterval(() => {
+
+countdown--;
+
+if(countdown > 0){
+
+text.innerText = "Ad will open in " + countdown + " seconds...";
+
+}else{
+
+clearInterval(interval);
+
+window.open(
+"https://www.profitablecpmratenetwork.com/f3brs4ymgv?key=0f1a89dcb276c63876ce1d45eff671d8",
+"_blank"
+);
+
+box.style.display = "none";
+
+}
+
+},1000);
+
+},20000);
+
+
+// TUTUP IKLAN
+function closeAd(){
+document.getElementById("countdownBox").style.display = "none";
+adClosed = true;
+}
 
 </script>
 
